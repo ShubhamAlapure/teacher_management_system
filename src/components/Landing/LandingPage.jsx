@@ -48,8 +48,27 @@ import {
   Activity,
   HeartHandshake,
   Landmark,
-  BadgeCheck
+  BadgeCheck,
+  Download
 } from 'lucide-react';
+
+const PUBLIC_DOWNLOAD_FILES = [
+  {
+    name: 'logistic reg.pdf',
+    href: '/downloads/logistic-reg.pdf',
+    size: '288 KB'
+  },
+  {
+    name: 'preprocessing.pdf',
+    href: '/downloads/preprocessing.pdf',
+    size: '152 KB'
+  },
+  {
+    name: 'linear reg.pdf',
+    href: '/downloads/linear-reg.pdf',
+    size: '175 KB'
+  }
+];
 
 export const LandingPage = ({ onOpenAuth }) => {
   const { login } = useApp();
@@ -1251,37 +1270,55 @@ export const LandingPage = ({ onOpenAuth }) => {
 
       {/* Downloads Modal */}
       {showDownloadsModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white text-[#1A1412] w-full max-w-md rounded-3xl border border-[#E2DDD2] shadow-2xl p-6 space-y-4">
+        <div
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setShowDownloadsModal(false)}
+        >
+          <div
+            className="bg-white text-[#1A1412] w-full max-w-md rounded-3xl border border-[#E2DDD2] shadow-2xl p-6 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex items-center justify-between border-b border-[#E2DDD2] pb-3">
               <h3 className="text-sm font-black text-[#1A1412] flex items-center gap-2">
                 <FileSpreadsheet className="w-4 h-4 text-[#E43D12]" />
-                <span>University Downloads & Circulars</span>
+                <span>Downloads</span>
               </h3>
               <button 
+                type="button"
                 onClick={() => setShowDownloadsModal(false)}
-                className="text-slate-400 hover:text-slate-700 text-xs font-bold"
+                className="text-slate-400 hover:text-slate-700 text-xs font-bold cursor-pointer"
+                aria-label="Close downloads modal"
               >
                 ✕
               </button>
             </div>
             <div className="space-y-2 text-xs text-[#5A524D]">
-              <div className="p-3 rounded-xl bg-[#FAF9F5] border border-[#E2DDD2] flex items-center justify-between">
-                <span>7th Pay Matrix Scale Gazette (UGC)</span>
-                <span className="font-mono text-[10px] text-[#E43D12] font-bold">PDF (1.2 MB)</span>
-              </div>
-              <div className="p-3 rounded-xl bg-[#FAF9F5] border border-[#E2DDD2] flex items-center justify-between">
-                <span>APAR & API Guidelines Manual (2026)</span>
-                <span className="font-mono text-[10px] text-[#E43D12] font-bold">PDF (840 KB)</span>
-              </div>
-              <div className="p-3 rounded-xl bg-[#FAF9F5] border border-[#E2DDD2] flex items-center justify-between">
-                <span>University Leave Rules & Holidays</span>
-                <span className="font-mono text-[10px] text-[#E43D12] font-bold">PDF (420 KB)</span>
-              </div>
+              {PUBLIC_DOWNLOAD_FILES.map((file) => (
+                <a
+                  key={file.href}
+                  href={file.href}
+                  download={file.name}
+                  className="p-3 rounded-xl bg-[#FAF9F5] border border-[#E2DDD2] hover:border-[#E43D12] hover:bg-[#FDF2EE] flex items-center justify-between gap-3 transition-all cursor-pointer group"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <FileText className="w-4 h-4 text-[#E43D12] shrink-0" />
+                    <span className="font-bold text-[#1A1412] group-hover:text-[#E43D12] truncate transition-colors">
+                      {file.name}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className="font-mono text-[10px] text-[#E43D12] font-bold">
+                      PDF ({file.size})
+                    </span>
+                    <Download className="w-4 h-4 text-[#E43D12] group-hover:translate-y-0.5 transition-transform" />
+                  </div>
+                </a>
+              ))}
             </div>
             <button
+              type="button"
               onClick={() => setShowDownloadsModal(false)}
-              className="w-full py-2.5 rounded-xl bg-[#E43D12] text-white text-xs font-black shadow-md"
+              className="w-full py-2.5 rounded-xl bg-[#E43D12] hover:bg-[#C7310B] text-white text-xs font-black shadow-md transition-colors cursor-pointer"
             >
               Close
             </button>
